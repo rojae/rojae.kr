@@ -1,4 +1,5 @@
-// node tools/make-resume-pdf.mjs — content.mjs를 resume-builder(compact 템플릿) 데이터로 변환해 resume.pdf를 만듭니다.
+// 사이트 본문을 resume builder 템플릿 데이터로 바꿔 compact, simple, modern, classic 이력서 PDF를 만듭니다.
+// 공개 resume.pdf는 직접 교체하는 범용 이력서 파일이므로 이 스크립트가 덮어쓰지 않습니다.
 // 사이트 본문과 이력서 PDF가 같은 문구 · 수치를 쓰도록 하기 위한 스크립트입니다.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -131,5 +132,4 @@ try {
 } finally {
   await browser.close();
 }
-fs.copyFileSync(path.join(root, 'resume', 'compact.pdf'), path.join(root, 'resume.pdf'));
-console.log(`resume.pdf (compact) + resume/{${templates.join(',')}}.pdf updated from resume-builder`);
+console.log(`resume/{${templates.join(',')}}.pdf updated from resume-builder; resume.pdf (general resume) left unchanged`);
